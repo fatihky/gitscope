@@ -20,23 +20,23 @@
   },
   "dependencies": {
     "diff": "^9.0.0",
-    "hono": "^4.13.23",
+    "hono": "^5.0.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-server-dom-webpack": "19.3.1",
-    "waku": "1.0.0-rc.5"
+    "waku": "1.0.0-rc.6"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@rolldown/plugin-babel": "^0.3.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "babel-plugin-react-compiler": "1.0.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.28.0"
 }

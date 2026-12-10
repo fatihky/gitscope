@@ -3,3 +3,6 @@ nodeLinker: hoisted
 allowBuilds:
   sharp: false
   unrs-resolver: false
+
+minimumReleaseAgeExclude:
+  - hono@5.0.1
