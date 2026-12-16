@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The CLI runs the bundled server directly, so the package installs with no runtime dependencies.
+
 ## [0.1.4] - 2026-12-11
 
 ### Changed

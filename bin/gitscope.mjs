@@ -1,13 +1,10 @@
 #!/usr/bin/env node
 
-import { createRequire } from "node:module";
-import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const require = createRequire(import.meta.url);
 const dist = join(__dirname, "..", "dist");
 
 const args = process.argv.slice(2);
@@ -40,14 +37,6 @@ if (!existsSync(dist)) {
   process.exit(1);
 }
 
-let wakuCli;
-try {
-  wakuCli = join(dirname(require.resolve("waku/package.json")), "cli.js");
-} catch {
-  console.error("gitscope: could not find the `waku` package — reinstall the package.");
-  process.exit(1);
-}
-
 let port = process.env.PORT || "3000";
 let hostname = process.env.HOSTNAME || "127.0.0.1";
 
@@ -60,23 +49,12 @@ for (let i = 0; i < args.length; i++) {
   }
 }
 
-const child = spawn(
-  process.execPath,
-  [wakuCli, "start", "--port", port, "--host", hostname],
-  { cwd: join(__dirname, ".."), stdio: "inherit", env: process.env },
-);
+// Run the self-contained production server directly (what `waku start` does),
+// so installing gitscope doesn't pull in waku/vite and their build-time deps.
+process.env.NODE_ENV ??= "production";
+process.env.HOST = hostname;
+process.env.PORT = port;
+process.chdir(join(__dirname, ".."));
 
-child.on("error", (err) => {
-  console.error(`gitscope: failed to start server: ${err.message}`);
-  process.exit(1);
-});
-
-child.on("exit", (code) => {
-  process.exit(code ?? 1);
-});
-
-for (const signal of ["SIGINT", "SIGTERM"]) {
-  process.on(signal, () => {
-    child.kill(signal);
-  });
-}
+await import(pathToFileURL(join(dist, "serve-node.js")).href);
+console.log(`ready: Listening on http://${hostname}:${port}/`);
